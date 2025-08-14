@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bhagvat Bapu Bhosale - AI/ML Developer</title>
+
+  <!-- Minimal deps -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/devicon.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/iconify-icon@1.0.8/dist/iconify-icon.min.js"></script>
+
+  <style>
+    :root{ --bg:#0d1117; --card:#0f172a; --muted:#94a3b8; --brand:#0d6efd; }
+    html,body{height:100%; background:var(--bg); color:#e5e7eb;}
+    a{color:#93c5fd; text-decoration:none}
+    a:hover{text-decoration:underline}
+    section{padding:40px 0}
+
+    /* ===== GLOBAL full-page interactive network ===== */
+    .net-bg{
+      position:fixed; inset:0; z-index:0; pointer-events:none; opacity:.85;
+    }
+    /* Put *all* content above the canvas */
+    header, section, footer{ position:relative; z-index:1; }
+
+    /* ---- HERO with animated image (optional; keeps header premium) ---- */
+    header{position:relative; overflow:hidden; color:#fff; padding:56px 0 40px;}
+    header::before{
+      content:""; position:absolute; inset:0;
+      background-image:url("assets/bg-network.jpg");
+      background-size:120% auto; background-position:center;
+      opacity:.22; filter:contrast(110%) saturate(105%);
+      transform:scale(1.06);
+      animation:kenburns 36s ease-in-out infinite alternate;
+      z-index:0;
+    }
+    header::after{
+      content:""; position:absolute; inset:0; z-index:1;
+      background:
+        radial-gradient(1200px 600px at 10% 0%, rgba(96,165,250,.18), transparent 55%),
+        radial-gradient(1200px 600px at 90% 0%, rgba(52,211,153,.16), transparent 55%),
+        linear-gradient(180deg, rgba(11,17,23,.0), rgba(11,17,23,.55) 65%, rgba(11,17,23,.75));
+    }
+    header .container{position:relative; z-index:2;}
+
+    @keyframes kenburns{
+      from{ transform:scale(1.06); background-position:45% 40%; }
+      to  { transform:scale(1.18); background-position:55% 60%; }
+    }
+    @media (prefers-reduced-motion: reduce){
+      header::before{ animation:none; transform:none; }
+      .net-bg{ opacity:.6; }
+    }
+
+    /* ---- HERO content ---- */
+    .hero-tilt{perspective:1200px}
+    .tilt-card{
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.18);
+      border-radius:22px; padding:22px 26px;
+      backdrop-filter:blur(6px); transform-style:preserve-3d;
+      box-shadow:0 20px 60px rgba(0,0,0,.28)
+    }
+    .tilt-card:hover{box-shadow:0 28px 80px rgba(0,0,0,.38)}
+    .name-gradient{
+      background:linear-gradient(90deg,#fff,#c7d2fe,#a7f3d0,#93c5fd);
+      -webkit-background-clip:text; background-clip:text; color:transparent;
+      background-size:200% auto; animation:nameSlide 8s linear infinite
+    }
+    @keyframes nameSlide{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+
+    .avatar-wrap{position:relative; width:180px; height:180px; display:grid; place-items:center}
+    .avatar-wrap::before{
+      content:""; position:absolute; inset:-6px; border-radius:50%;
+      background:conic-gradient(from 0deg,#93c5fd,#22d3ee,#a7f3d0,#93c5fd);
+      filter:blur(.6px); animation:spin 16s linear infinite; opacity:.85
+    }
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .avatar{position:relative; z-index:1; width:170px; height:170px; border-radius:50%;
+      object-fit:cover; object-position:45% 42%;
+      border:3px solid rgba(255,255,255,.85); box-shadow:0 12px 28px rgba(0,0,0,.35)
+    }
+    .chips{display:flex; gap:10px; flex-wrap:wrap}
+    .chip{display:flex; align-items:center; gap:8px; padding:8px 12px; border-radius:999px; color:#fff;
+      background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.22); transition:transform .2s, background .2s}
+    .chip:hover{transform:translateY(-1px); background:rgba(255,255,255,.14)}
+    .scroll-cue{position:absolute; left:50%; bottom:14px; transform:translateX(-50%); opacity:.9; text-decoration:none}
+    .scroll-cue iconify-icon{font-size:30px; color:#fff; animation:bounce 2s infinite ease-in-out}
+    @keyframes bounce{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,6px)}}
+
+    /* ---- Generic section bits ---- */
+    .section-title{margin-bottom:18px; font-weight:700}
+    .section-sub{color:var(--muted); margin-bottom:26px}
+    .cardish{background:var(--card); border:1px solid rgba(148,163,184,.15); border-radius:18px; padding:18px; box-shadow:0 10px 30px rgba(0,0,0,.25)}
+    .lift{transition: transform .25s ease, box-shadow .25s ease}
+    .lift:hover{transform: translateY(-3px); box-shadow:0 16px 40px rgba(0,0,0,.35)}
+
+    /* Experience cards */
+    .xp-card{background:#0b1220;border:1px solid rgba(148,163,184,.14);border-radius:16px;padding:18px}
+    .xp-title{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .xp-role{font-weight:700}
+    .xp-meta{color:var(--muted);font-size:.95rem}
+    .badge-soft{background:rgba(13,110,253,.15);color:#93c5fd;border:1px solid rgba(13,110,253,.35);}
+
+    /* Skills grid */
+    .skill-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:14px}
+    .skill-card{display:flex; align-items:center; gap:12px; padding:14px; border-radius:14px; background:#0b1220; border:1px solid rgba(148,163,184,.14)}
+    .skill-icon{width:38px; height:38px; display:grid; place-items:center; background:rgba(148,163,184,.08); border-radius:10px; border:1px solid rgba(148,163,184,.12); overflow:hidden}
+    .skill-icon img, .skill-icon svg{width:28px; height:28px; object-fit:contain}
+    .devicon{font-size:30px}
+    iconify-icon{font-size:30px}
+    .project-demo .ratio{border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,.18)}
+    .project-demo + .project-demo{margin-top:12px}
+
+    /* Certifications */
+    .cert-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+    .cert-card{background:#0b1220;border:1px solid rgba(148,163,184,.14);border-radius:14px;padding:16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .cert-title{font-weight:600}
+    .cert-meta{color:var(--muted);font-size:.9rem}
+
+    footer{background:#0b1220; border-top:1px solid rgba(148,163,184,.18); text-align:center; padding:22px;}
+  </style>
+</head>
+
+<body>
+  <!-- GLOBAL network canvas (covers entire page) -->
+  <canvas id="netBg" class="net-bg" aria-hidden="true"></canvas>
+
+  <!-- HERO -->
+  <header>
+    <div class="container">
+      <div class="hero-tilt">
+        <div class="tilt-card d-flex align-items-center justify-content-center gap-3 flex-column flex-md-row">
+          <div class="avatar-wrap">
+            <img src="assets/Bhagvat%20Bhosale.png" alt="Bhagvat Bapu Bhosale" class="avatar" loading="eager" />
+          </div>
+          <div class="hero-info text-center text-md-start">
+            <h1 class="display-5 mb-1 name-gradient">Bhagvat Bapu Bhosale</h1>
+            <p class="lead sub mb-2">AI/ML Developer · M.Tech AI &amp; Data Science, IIT Patna</p>
+            <div class="chips mb-2">
+              <a class="chip" href="tel:+918080240325"><iconify-icon icon="mdi:phone"></iconify-icon> +91 8080240325</a>
+              <a class="chip" href="mailto:bhosale0206@gmail.com" id="copyEmail"><iconify-icon icon="mdi:email-outline"></iconify-icon> bhosale0206@gmail.com</a>
+              <a class="chip" href="https://github.com/Bhosale0206" target="_blank" rel="noopener"><iconify-icon icon="mdi:github"></iconify-icon> GitHub</a>
+              <a class="chip" href="https://linkedin.com/in/bhagvat-bhosale-55a3481a9" target="_blank" rel="noopener"><iconify-icon icon="mdi:linkedin"></iconify-icon> LinkedIn</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <a class="scroll-cue" href="#about" aria-label="Scroll">
+      <iconify-icon icon="mdi:chevron-down"></iconify-icon>
+    </a>
+  </header>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container">
+      <h2 class="section-title">About Me</h2>
+      <p class="section-sub">I build real-time computer-vision products end-to-end — from model design and optimization to packaging and deployment.</p>
+      <div class="cardish lift">
+        <p class="mb-0">
+          AI/ML Developer with a strong academic foundation in Artificial Intelligence, Data Science, and Big Data Analytics.
+          Skilled in delivering technical presentations, mentoring peers, and simplifying complex concepts for diverse audiences.
+          Adept at designing real-world AI solutions and eager to bring industry expertise into the classroom. Committed to
+          innovative teaching, curriculum development, and practical project guidance.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="container">
+      <h2 class="section-title">Experience</h2>
+      <div class="xp-card lift mb-3">
+        <div class="xp-title">
+          <div>
+            <div class="xp-role">AI/ML Developer</div>
+            <div class="xp-meta">IrbisAI (Alamdaar Ventures Pvt. Limited — Mumbai)</div>
+          </div>
+          <div class="xp-meta">Aug 2024 — Present</div>
+        </div>
+        <ul class="mt-3 mb-0">
+          <li>Designed and deployed deep-learning models for object detection, segmentation, and tracking.</li>
+          <li>Built computer-vision pipelines for diverse sensors and hardware platforms.</li>
+          <li>Integrated optimized models into real products, balancing speed and accuracy.</li>
+          <li>Collaborated across teams to translate business needs into deployable AI systems.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="container">
+      <h2 class="section-title">Skills</h2>
+      <p class="section-sub">Tools and frameworks I work with most.</p>
+
+      <div class="mb-3"><h5 class="mb-2">Programming &amp; Core</h5></div>
+      <div class="skill-grid mb-4">
+        <div class="skill-card lift"><div class="skill-icon"><i class="devicon devicon-python-plain colored"></i></div><div><span class="label">Python</span><div class="text-muted small">Primary</div></div></div>
+        <div class="skill-card lift"><div class="skill-icon"><iconify-icon icon="logos:mysql"></iconify-icon></div><div><span class="label">MySQL</span></div></div>
+        <div class="skill-card lift"><div class="skill-icon"><iconify-icon icon="logos:github-icon"></iconify-icon></div><div><span class="label">GitHub</span></div></div>
+      </div>
+
+      <div class="mb-3"><h5 class="mb-2">ML &amp; Data Science</h5></div>
+      <div class="skill-grid mb-4">
+        <div class="skill-card lift"><div class="skill-icon"><img src="assets/logos/scikitlearn.png" alt="scikit-learn" loading="lazy"></div><div><span class="label">Scikit-learn</span></div></div>
+        <div class="skill-card lift"><div class="skill-icon"><iconify-icon icon="logos:pytorch-icon"></iconify-icon></div><div><span class="label">PyTorch</span></div></div>
+        <div class="skill-card lift"><div class="skill-icon"><iconify-icon icon="logos:numpy"></iconify-icon></div><div><span class="label">NumPy</span></div></div>
+        <div class="skill-card lift"><div class="skill-icon"><iconify-icon icon="logos:pandas-icon"></iconify-icon></div><div><span class="label">Pandas</span></div></div>
+        <div class="skill-card lift"><div class="skill-icon"><img src="assets/logos/anaconda.png" alt="Anaconda" loading="lazy"></div><div><span class="label">Anaconda</span></div></div>
+        <div class="skill-card lift"><div class="skill-icon"><iconify-icon icon="logos:opencv"></iconify-icon></div><div><span class="label">OpenCV</span></div></div>
+      </div>
+
+      <div class="mb-3"><h5 class="mb-2">Visualization</h5></div>
+      <div class="skill-grid mb-4">
+        <div class="skill-card lift"><div class="skill-icon"><img src="assets/logos/power-bi.png" alt="Power BI" loading="lazy"></div><div><span class="label">Power BI</span></div></div>
+        <div class="skill-card lift"><div class="skill-icon"><img src="assets/logos/plotly.png" alt="Plotly" loading="lazy"></div><div><span class="label">Plotly</span></div></div>
+        <div class="skill-card lift"><div class="skill-icon"><iconify-icon icon="logos:tableau-icon"></iconify-icon></div><div><span class="label">Tableau</span></div></div>
+        <div class="skill-card lift"><div class="skill-icon"><iconify-icon icon="logos:matplotlib-icon"></iconify-icon></div><div><span class="label">Matplotlib</span></div></div>
+        <div class="skill-card lift"><div class="skill-icon"><iconify-icon icon="logos:seaborn-icon"></iconify-icon></div><div><span class="label">Seaborn</span></div></div>
+      </div>
+
+      <div class="mb-3"><h5 class="mb-2">Apps &amp; IDEs</h5></div>
+      <div class="skill-grid mb-4">
+        <div class="skill-card lift"><div class="skill-icon"><img src="assets/logos/vscode.png" alt="VS Code" loading="lazy"></div><div><span class="label">VS Code</span></div></div>
+        <div class="skill-card lift"><div class="skill-icon"><iconify-icon icon="logos:pycharm"></iconify-icon></div><div><span class="label">PyCharm</span></div></div>
+        <div class="skill-card lift"><div class="skill-icon"><iconify-icon icon="logos:jupyter"></iconify-icon></div><div><span class="label">Jupyter</span></div></div>
+        <div class="skill-card lift"><div class="skill-icon"><img src="assets/logos/streamlit.png" alt="Streamlit" loading="lazy"></div><div><span class="label">Streamlit</span></div></div>
+        <div class="skill-card lift"><div class="skill-icon"><img src="assets/logos/pyinstaller.jpg" alt="PyInstaller" loading="lazy"></div><div><span class="label">PyInstaller</span></div></div>
+      </div>
+
+      <div class="mb-3"><h5 class="mb-2">Databases</h5></div>
+      <div class="skill-grid">
+        <div class="skill-card lift"><div class="skill-icon"><iconify-icon icon="logos:mysql"></iconify-icon></div><div><span class="label">MySQL</span></div></div>
+        <div class="skill-card lift"><div class="skill-icon"><img src="assets/logos/mssql.png" alt="MS SQL Server" loading="lazy"></div><div><span class="label">MS SQL Server</span></div></div>
+        <div class="skill-card lift"><div class="skill-icon"><iconify-icon icon="logos:sqlite"></iconify-icon></div><div><span class="label">SQLite</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="container">
+      <h2 class="section-title">Projects &amp; Demos</h2>
+
+      <div class="cardish lift mb-4">
+        <h5>Factory Employee Face Recognition System</h5>
+        <p class="mb-3">Face recognition attendance using OpenCV &amp; DL, recording in/out timestamps and generating daily reports.</p>
+        <div class="project-demo">
+          <div class="ratio ratio-16x9"><iframe src="https://drive.google.com/file/d/1ffQLFS2kYS54NDfyUYH_FXebU8NzgqN_/preview" allow="autoplay" allowfullscreen></iframe></div>
+        </div>
+      </div>
+
+      <div class="cardish lift mb-4">
+        <h5>Real-time Product Shelf Monitoring</h5>
+        <p class="mb-3">YOLO + OpenCV pipeline to monitor retail shelves and flag empty spaces for inventory teams.</p>
+        <div class="project-demo">
+          <div class="ratio ratio-16x9 mb-3"><iframe src="https://drive.google.com/file/d/1vW8cOhvimVdbfLLDmBH34y78Y83ooFWo/preview" allow="autoplay" allowfullscreen></iframe></div>
+          <div class="ratio ratio-16x9"><iframe src="https://drive.google.com/file/d/1B9C649KjeCC_M2Ql917XgnB4ghXM1-D2/preview" allow="autoplay" allowfullscreen></iframe></div>
+        </div>
+      </div>
+
+      <div class="cardish lift mb-4">
+        <h5>People Counting Desktop Application</h5>
+        <p class="mb-3">YOLOv8-based tracking, PyQt5 GUI, RTSP/video input, dynamic PDF reports, SQLite logging, multi-camera.</p>
+        <div class="project-demo">
+          <div class="ratio ratio-16x9"><iframe src="https://drive.google.com/file/d/1tXzsTfEjuf0evVsj-rFeKElUKYysKJsm/preview" allow="autoplay" allowfullscreen></iframe></div>
+        </div>
+      </div>
+
+      <div class="cardish lift">
+        <h5>EduVision – AI Academic Manager (In Progress)</h5>
+        <p class="mb-0">Offline-first attendance, marks, reporting, and parent notifications with secure role-based access.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="container">
+      <h2 class="section-title">Education</h2>
+      <div class="row g-3">
+        <div class="col-md-6"><div class="cardish lift h-100"><div class="p-2"><strong>M.Tech in AI &amp; Data Science</strong> – IIT Patna (Pursuing)</div></div></div>
+        <div class="col-md-6"><div class="cardish lift h-100"><div class="p-2"><strong>Master in Data Science &amp; Analytics with AI</strong> – I.T. Vedant (78.26%)</div></div></div>
+        <div class="col-md-6"><div class="cardish lift h-100"><div class="p-2"><strong>PG Diploma in Big Data Analytics</strong> – C-DAC Thiruvananthapuram (65.50%)</div></div></div>
+        <div class="col-md-6"><div class="cardish lift h-100"><div class="p-2"><strong>B.Tech in Electronics &amp; Telecommunication</strong> – DBATU Lonere (CGPA 8.33)</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESEARCH -->
+  <section id="research">
+    <div class="container">
+      <h2 class="section-title">Research &amp; Interests</h2>
+      <div class="cardish lift">
+        <ul class="mb-0">
+          <li>Retail analytics with computer vision: shelf monitoring, people counting, operational insights.</li>
+          <li>Edge AI deployment on constrained hardware for classrooms and industry.</li>
+          <li>Human activity recognition and video understanding.</li>
+          <li>EdTech tooling: attendance automation, assessment, and academic process support.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section id="certifications">
+    <div class="container">
+      <h2 class="section-title">Certifications</h2>
+      <div class="cert-grid">
+        <div class="cert-card lift">
+          <div><div class="cert-title">Master in Data Science &amp; Analytics with AI</div><div class="cert-meta">Issued Jul 2024</div></div>
+          <a class="btn btn-outline-light btn-sm" target="_blank" rel="noopener" href="https://wingz.itvedant.com/index.php/site/verify-certificate?id=MTQ3MDM%3D"><iconify-icon icon="mdi:certificate-outline" class="me-1"></iconify-icon>View</a>
+        </div>
+        <div class="cert-card lift">
+          <div><div class="cert-title">IBM Certified Data Analysis with Python</div><div class="cert-meta">Issued Jun 2024</div></div>
+          <a class="btn btn-outline-light btn-sm" target="_blank" rel="noopener" href="https://courses.itvedant.skillsnetwork.site/certificates/c15b5a6379134d22bf1b33ffe1ecc0e6"><iconify-icon icon="mdi:certificate-outline" class="me-1"></iconify-icon>View</a>
+        </div>
+        <div class="cert-card lift">
+          <div><div class="cert-title">Business Intelligence with Power BI and Tableau</div><div class="cert-meta">Issued Nov 2023</div></div>
+          <a class="btn btn-outline-light btn-sm" target="_blank" rel="noopener" href="https://www.tutorialspoint.com/market/certificate.jsp/TP-CYR9SCAH?v=1716495785"><iconify-icon icon="mdi:certificate-outline" class="me-1"></iconify-icon>View</a>
+        </div>
+        <div class="cert-card lift">
+          <div><div class="cert-title">Python Certification</div><div class="cert-meta">Issued Apr 2022</div></div>
+          <a class="btn btn-outline-light btn-sm" target="_blank" rel="noopener" href="https://edyodalms.s3.amazonaws.com/files/certificates/Bhagvat_Bapu_Bhosale_excellence_Python_Certification_2892.png"><iconify-icon icon="mdi:certificate-outline" class="me-1"></iconify-icon>View</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACHIEVEMENTS -->
+  <section id="achievements">
+    <div class="container">
+      <h2 class="section-title">Achievements</h2>
+      <div class="cardish lift">
+        <ul class="mb-0">
+          <li>Winner, Tech Titans Competition – Jun 2024</li>
+          <li>Qualifier 2, Thunder Bytes Code-a-thon – Jul 2024</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p class="mb-0">&copy; 2025 Bhagvat Bapu Bhosale</p>
+  </footer>
+
+  <!-- ===== Scripts ===== -->
+
+  <!-- 3D tilt interaction for the hero card -->
+  <script>
+    (function(){
+      const card = document.querySelector('.tilt-card');
+      if(!card) return;
+      const limit = 14; let raf;
+      function onMove(e){
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(()=>{
+          const r = card.getBoundingClientRect();
+          const px = (e.clientX - (r.left + r.width/2)) / (r.width/2);
+          const py = (e.clientY - (r.top + r.height/2)) / (r.height/2);
+          card.style.transform = `rotateY(${px*limit}deg) rotateX(${-py*limit}deg)`;
+        });
+      }
+      function reset(){ card.style.transform = 'rotateY(0) rotateX(0)'; }
+      card.addEventListener('pointermove', onMove);
+      card.addEventListener('pointerleave', reset);
+    })();
+  </script>
+
+  <!-- Copy email interaction -->
+  <script>
+    (function(){
+      const btn = document.getElementById('copyEmail');
+      if(!btn) return;
+      btn.addEventListener('click', async (e)=>{
+        e.preventDefault();
+        try{
+          await navigator.clipboard.writeText('bhosale0206@gmail.com');
+          const old = btn.innerHTML;
+          btn.innerHTML = '<iconify-icon icon="mdi:check"></iconify-icon> Copied!';
+          setTimeout(()=> btn.innerHTML = old, 1400);
+        }catch(err){
+          const old = btn.innerHTML;
+          btn.innerHTML = '<iconify-icon icon="mdi:alert-circle-outline"></iconify-icon> Failed';
+          setTimeout(()=> btn.innerHTML = old, 1400);
+        }
+      });
+    })();
+  </script>
+
+  <!-- Full-page interactive particle network -->
+  <script>
+    (function(){
+      const canvas = document.getElementById('netBg');
+      if(!canvas) return;
+      const ctx = canvas.getContext('2d');
+
+      let w=0,h=0,dpr=Math.min(window.devicePixelRatio||1,2);
+      let particles=[], mouse={x:-9999,y:-9999,active:false};
+      const cfg = {
+        density: 22000,          // area / density -> particle count
+        speed: 0.5,             // px per frame (slow)
+        linkDist: 150,           // max distance for a link
+        dot: 1.05,               // node radius
+        colorDot: 'rgba(147,197,253,0.9)',   // sky-300
+        colorLink: 'rgba(147,197,253,0.33)', // soft lines
+        mouseInfluence: 0.01     // gentle attraction to pointer
+      };
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function resize(){
+        w = window.innerWidth; h = window.innerHeight;
+        canvas.width = Math.floor(w*dpr);
+        canvas.height= Math.floor(h*dpr);
+        canvas.style.width = w+'px';
+        canvas.style.height= h+'px';
+        ctx.setTransform(dpr,0,0,dpr,0,0);
+        initParticles();
+      }
+
+      function countForArea(){
+        const area = w*h;
+        return Math.max(36, Math.floor(area / cfg.density)); // ~60–120 nodes typical
+      }
+
+      function initParticles(){
+        const n = countForArea();
+        particles.length = 0;
+        for(let i=0;i<n;i++){
+          particles.push({
+            x: Math.random()*w,
+            y: Math.random()*h,
+            vx: (Math.random()*2-1)*cfg.speed*(reduced?0.3:1),
+            vy: (Math.random()*2-1)*cfg.speed*(reduced?0.3:1)
+          });
+        }
+      }
+
+      function tick(){
+        if(document.hidden){ requestAnimationFrame(tick); return; }
+        ctx.clearRect(0,0,w,h);
+
+        // move + draw dots
+        for(const p of particles){
+          if(mouse.active){
+            p.vx += (mouse.x - p.x) * cfg.mouseInfluence * 0.001;
+            p.vy += (mouse.y - p.y) * cfg.mouseInfluence * 0.001;
+          }
+          p.x += p.vx; p.y += p.vy;
+
+          // wrap edges
+          if(p.x<-5) p.x=w+5; else if(p.x>w+5) p.x=-5;
+          if(p.y<-5) p.y=h+5; else if(p.y>h+5) p.y=-5;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, cfg.dot, 0, Math.PI*2);
+          ctx.fillStyle = cfg.colorDot;
+          ctx.fill();
+        }
+
+        // links (O(n^2), but small n)
+        for(let i=0;i<particles.length;i++){
+          for(let j=i+1;j<particles.length;j++){
+            const a=particles[i], b=particles[j];
+            const dx=a.x - b.x, dy=a.y - b.y, dist=Math.hypot(dx,dy);
+            if(dist<cfg.linkDist){
+              ctx.globalAlpha = 1-(dist/cfg.linkDist);
+              ctx.strokeStyle = cfg.colorLink;
+              ctx.lineWidth = 1;
+              ctx.beginPath();
+              ctx.moveTo(a.x, a.y);
+              ctx.lineTo(b.x, b.y);
+              ctx.stroke();
+              ctx.globalAlpha = 1;
+            }
+          }
+        }
+
+        // mouse halo
+        if(mouse.active){
+          for(const p of particles){
+            const dx=mouse.x-p.x, dy=mouse.y-p.y, dist=Math.hypot(dx,dy);
+            if(dist<cfg.linkDist*1.1){
+              ctx.globalAlpha = 1-(dist/(cfg.linkDist*1.1));
+              ctx.strokeStyle = 'rgba(165,243,252,0.45)'; // teal-ish
+              ctx.lineWidth = 1;
+              ctx.beginPath();
+              ctx.moveTo(mouse.x, mouse.y);
+              ctx.lineTo(p.x, p.y);
+              ctx.stroke();
+              ctx.globalAlpha = 1;
+            }
+          }
+          ctx.beginPath();
+          ctx.arc(mouse.x, mouse.y, cfg.dot*1.3, 0, Math.PI*2);
+          ctx.fillStyle = 'rgba(165,243,252,0.9)';
+          ctx.fill();
+        }
+
+        requestAnimationFrame(tick);
+      }
+
+      // pointer interactions
+      addEventListener('pointermove', e=>{
+        mouse.active=true; mouse.x=e.clientX; mouse.y=e.clientY;
+      }, {passive:true});
+      addEventListener('pointerleave', ()=>{ mouse.active=false; }, {passive:true});
+
+      // subtle drift with scroll (adds life without extra work)
+      let lastY = window.scrollY;
+      addEventListener('scroll', ()=>{
+        const dy = window.scrollY - lastY; lastY = window.scrollY;
+        for(const p of particles){ p.vy += dy*0.00005; }
+      }, {passive:true});
+
+      addEventListener('resize', resize, {passive:true});
+      document.addEventListener('visibilitychange', ()=>{ /* keep loop alive */ });
+
+      resize();
+      requestAnimationFrame(tick);
+    })();
+  </script>
+</body>
+</html>
